@@ -4,17 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Genres</title>
-         <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="widget">
-    <h1>Your Genres</h1>
+  <div class="widget" role="region" aria-labelledby="genresHeading">
+    <h1 id="genresHeading">Your Genres</h1>
 
     <label for="bookTitle">Book Title</label>
-    <input type="text" id="bookTitle" placeholder="e.g. Dune" />
+    <input 
+      type="text" 
+      id="bookTitle" 
+      placeholder="e.g. Dune" 
+      aria-label="Enter book title"
+    />
 
     <label for="genre">Genre</label>
-    <select id="genre">
+    <select 
+      id="genre" 
+      aria-label="Select book genre"
+    >
       <option value="Science Fiction">Science Fiction</option>
       <option value="Fantasy">Fantasy</option>
       <option value="Mystery">Mystery</option>
@@ -25,16 +33,21 @@
       <option value="Other">Other</option>
     </select>
 
-    <div class="button-group">
-      <button onclick="addBook()">Add</button>
-      <button onclick="clearInputs()">Clear</button>
+    <div class="button-group" role="group" aria-label="Genre list controls">
+      <button onclick="addBook()" aria-label="Add book and genre to list">Add</button>
+      <button onclick="clearInputs()" aria-label="Clear input fields">Clear</button>
     </div>
 
-    <div class="genre-list" id="genreList"></div>
+    <div 
+      class="genre-list" 
+      id="genreList" 
+      role="list" 
+      aria-label="List of books and genres"
+    ></div>
   </div>
-<script src="./script.js"></script>
 
-
+  <script src="./script.js"></script>
 </body>
 </html>
+
 
